@@ -255,7 +255,7 @@ class ReactionWidgetState extends OptimizedState<ReactionWidget> {
             width: iosSize,
             height: iosSize,
             color: reactionIsFromMe
-                ? context.theme.colorScheme.primary
+                ? context.theme.colorScheme.bubble(context, true)
                 : context.theme.colorScheme.properSurface,
             alignment: messageIsFromMe ? Alignment.topRight : Alignment.topLeft,
             child: SizedBox(
