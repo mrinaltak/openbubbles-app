@@ -394,7 +394,7 @@ class ConversationTextFieldState extends CustomState<ConversationTextField, void
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
+    final Widget barContent = SafeArea(
       left: false,
       right: false,
       top: false,
@@ -724,6 +724,25 @@ class ConversationTextFieldState extends CustomState<ConversationTextField, void
           ],
       ),
     );
+
+    if (!iOS) return barContent;
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+        child: Container(
+          decoration: BoxDecoration(
+            color: context.theme.colorScheme.background.withOpacity(0.82),
+            border: Border(
+              top: BorderSide(
+                color: context.theme.colorScheme.outline.withOpacity(0.22),
+                width: 0.5,
+              ),
+            ),
+          ),
+          child: barContent,
+        ),
+      ),
+    );
   }
 }
 
@@ -860,9 +879,12 @@ class TextFieldComponentState extends State<TextFieldComponent> {
         return Container(
           decoration: iOS
               ? BoxDecoration(
-                  border: Border.fromBorderSide(BorderSide(
-                    color: (isRecording & iOS) ? context.theme.colorScheme.primary.withOpacity(1.0) : context.theme.colorScheme.properSurface,
-                    width: 1.5,
+                        color: context.theme.colorScheme.background.withOpacity(0.9),
+                        border: Border.fromBorderSide(BorderSide(
+                          color: (isRecording && iOS)
+                              ? context.theme.colorScheme.bubble(context, chat?.isIMessage ?? true)
+                              : context.theme.colorScheme.outline.withOpacity(0.32),
+                          width: (isRecording && iOS) ? 1.5 : 1.0,
                   )),
                   borderRadius: BorderRadius.circular(20),
                 )
@@ -914,7 +936,9 @@ class TextFieldComponentState extends State<TextFieldComponent> {
                     cursorColor: context.theme.colorScheme.primary,
                     cursorHeight: context.theme.extension<BubbleText>()!.bubbleText.fontSize! * 1.25,
                     decoration: InputDecoration(
-                      contentPadding: EdgeInsets.all(iOS && !kIsDesktop && !kIsWeb ? 10 : 12.5),
+                      contentPadding: iOS && !kIsDesktop && !kIsWeb
+                                              ? const EdgeInsets.symmetric(horizontal: 14, vertical: 9)
+                                              : const EdgeInsets.all(12.5),
                       isDense: true,
                       isCollapsed: true,
                       hintText: "Subject",
@@ -961,7 +985,9 @@ class TextFieldComponentState extends State<TextFieldComponent> {
                     cursorColor: context.theme.colorScheme.primary,
                     cursorHeight: context.theme.extension<BubbleText>()!.bubbleText.fontSize! * 1.25,
                     decoration: InputDecoration(
-                      contentPadding: EdgeInsets.all(iOS && !kIsDesktop && !kIsWeb ? 10 : 12.5),
+                      contentPadding: iOS && !kIsDesktop && !kIsWeb
+                                              ? const EdgeInsets.symmetric(horizontal: 14, vertical: 9)
+                                              : const EdgeInsets.all(12.5),
                       isDense: true,
                       isCollapsed: true,
                       hintText: isChatCreator
