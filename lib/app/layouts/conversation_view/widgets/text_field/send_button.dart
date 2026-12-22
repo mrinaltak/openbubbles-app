@@ -13,11 +13,13 @@ class SendButton extends StatefulWidget {
     required this.onLongPress,
     required this.sendMessage,
     this.previousFocusNode,
+    this.isIMessage,
   });
 
   final Function() onLongPress;
   final Function() sendMessage;
   final FocusNode? previousFocusNode;
+  final bool? isIMessage;
 
   @override
   SendButtonState createState() => SendButtonState();
@@ -29,7 +31,7 @@ class SendButtonState extends OptimizedState<SendButton> with SingleTickerProvid
       duration: Duration(seconds: ss.settings.sendDelay.value),
       animationBehavior: AnimationBehavior.preserve);
 
-  Color get baseColor => iOS ? context.theme.colorScheme.primary : context.theme.colorScheme.properSurface;
+  Color get baseColor => iOS ? context.theme.colorScheme.bubble(context, widget.isIMessage ?? true) : context.theme.colorScheme.properSurface;
 
   @override
   void initState() {
@@ -78,7 +80,7 @@ class SendButtonState extends OptimizedState<SendButton> with SingleTickerProvid
           },
           child: TextButton(
         style: TextButton.styleFrom(
-          backgroundColor: iOS ? context.theme.colorScheme.primary : null,
+          backgroundColor: iOS ? baseColor : null,
           shape: const CircleBorder(),
           padding: const EdgeInsets.all(0),
           maximumSize: const Size(28, 28),
@@ -112,9 +114,9 @@ class SendButtonState extends OptimizedState<SendButton> with SingleTickerProvid
                     ? (iOS ? CupertinoIcons.arrow_up : Icons.send_outlined)
                     : (iOS ? CupertinoIcons.xmark : Icons.close),
                 color: controller.value == 0
-                    ? (iOS ? context.theme.colorScheme.onPrimary : context.theme.colorScheme.secondary)
+                    ? (iOS ? context.theme.colorScheme.onBubble(context, widget.isIMessage ?? true) : context.theme.colorScheme.secondary)
                     : context.theme.colorScheme.onError,
-                size: iOS || controller.value != 0 ? 20 : 28,
+                size: iOS || controller.value != 0 ? 18 : 28,
               ),
             );
           },
