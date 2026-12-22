@@ -364,7 +364,7 @@ class CupertinoHeader extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize =>
-      Size.fromHeight((Get.context!.orientation == Orientation.landscape && Platform.isAndroid ? 55 : 75) *
+      Size.fromHeight((Get.context!.orientation == Orientation.landscape && Platform.isAndroid && Get.context!.isPhone ? 55 : 75) *
           ss.settings.avatarScale.value);
 }
 
@@ -570,7 +570,7 @@ class _ChatIconAndTitleState extends CustomState<_ChatIconAndTitle, void, Conver
       ]),
     ];
 
-    if (context.orientation == Orientation.landscape && Platform.isAndroid) {
+    if (context.orientation == Orientation.landscape && Platform.isAndroid && context.isPhone) {
       return Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
