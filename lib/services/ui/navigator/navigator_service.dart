@@ -1,3 +1,5 @@
+import 'dart:ui' show DisplayFeature, DisplayFeatureState, DisplayFeatureType;
+
 import 'package:bluebubbles/app/wrappers/titlebar_wrapper.dart';
 import 'package:bluebubbles/app/wrappers/theme_switcher.dart';
 import 'package:bluebubbles/helpers/types/helpers/misc_helpers.dart';
@@ -28,8 +30,35 @@ class NavigatorService extends GetxService {
   /// Returns widthChatListLeft if in tablet mode, and 0 otherwise
   double widthChatListLeft(BuildContext context) => isTabletMode(context) ? _widthChatListLeft ?? 0 : 0;
 
-  bool isTabletMode(BuildContext context) => (!context.isPhone || context.width / context.height > 0.8) &&
-      ss.settings.tabletMode.value && context.width > 600;
+  /// Minimum logical height on mobile before allowing side-by-side split view.
+  /// Prevents narrow foldable cover displays rotated to landscape from cramping both panes.
+  static const double _minMobileSplitHeight = 480.0;
+
+  /// Returns true if a horizontal half-opened fold/hinge (tabletop posture) spans the window.
+  static bool hasHorizontalHalfOpenedFold(BuildContext context) {
+    final features = MediaQuery.maybeDisplayFeaturesOf(context);
+    if (features == null || features.isEmpty) return false;
+    final size = MediaQuery.sizeOf(context);
+    for (final DisplayFeature feature in features) {
+      final isFoldOrHinge = feature.type == DisplayFeatureType.fold || feature.type == DisplayFeatureType.hinge;
+      if (!isFoldOrHinge || feature.state != DisplayFeatureState.postureHalfOpened) continue;
+      final bounds = feature.bounds;
+      final isHorizontal = bounds.width > bounds.height;
+      final spansViewport = bounds.top > 0 && bounds.bottom < size.height;
+      if (isHorizontal && spansViewport) return true;
+    }
+    return false;
+  }
+
+  /// Single source of truth for whether split-view (tablet/foldable dual-pane) mode should be active.
+  bool isTabletMode(BuildContext context) {
+    if (!ss.settings.tabletMode.value || ls.isBubble) return false;
+    final size = MediaQuery.sizeOf(context);
+    if (size.width <= 600 || size.height <= 0) return false;
+    if (!kIsDesktop && !kIsWeb && size.height < _minMobileSplitHeight) return false;
+    if (hasHorizontalHalfOpenedFold(context)) return false;
+    return !context.isPhone || (size.width / size.height > 0.8);
+  }
 
   /// grab the available screen width, returning the split screen width if applicable
   /// this should *always* be used in place of context.width or similar
