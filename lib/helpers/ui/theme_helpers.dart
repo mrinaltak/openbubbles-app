@@ -142,15 +142,14 @@ mixin ThemeHelpers<T extends StatefulWidget> on State<T> {
   /// Tile / foreground color on settings pages
   Color get tileColor => reverseMapping ? _headerColor : _tileColor;
 
-  /// Whether or not to use tablet mode
-  bool get showAltLayout =>
-      ss.settings.tabletMode.value && (!context.isPhone || context.width / context.height > 0.8) && context.width > 600 && !ls.isBubble;
+  /// Whether or not to use tablet/foldable split-view mode
+  bool get showAltLayout => ns.isTabletMode(context);
 
-  bool get showAltLayoutContextless =>
-      ss.settings.tabletMode.value &&
-      (!Get.context!.isPhone || Get.context!.width / Get.context!.height > 0.8) &&
-      Get.context!.width > 600 &&
-      !ls.isBubble;
+  bool get showAltLayoutContextless {
+    final ctx = Get.context;
+    if (ctx == null) return false;
+    return ns.isTabletMode(ctx);
+  }
 
   bool get iOS => ss.settings.skin.value == Skins.iOS;
 
