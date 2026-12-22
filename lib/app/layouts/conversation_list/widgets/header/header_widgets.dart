@@ -391,10 +391,15 @@ class CupertinoOverflowMenu extends StatelessWidget {
 
 
 Future<void> goToSearch(BuildContext context) async {
+  final inSplit = ns.isTabletMode(context);
   final current = ns.ratio(context);
-  eventDispatcher.emit("override-split", 0.3);
+  if (inSplit) {
+    eventDispatcher.emit("override-split", kIsDesktop || kIsWeb ? 0.3 : 0.33);
+  }
   await ns.pushLeft(context, SearchView());
-  eventDispatcher.emit("override-split", current);
+  if (inSplit) {
+    eventDispatcher.emit("override-split", current);
+  }
 }
 
 Future<void> goToRecentlyDeleted(BuildContext context) async {
