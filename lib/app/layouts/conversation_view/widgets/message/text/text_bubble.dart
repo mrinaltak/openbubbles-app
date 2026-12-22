@@ -78,7 +78,10 @@ class _TextBubbleState extends CustomState<TextBubble, void, MessageWidgetContro
 
   List<Color> getBubbleColors() {
     if (selected && !iOS) return [context.theme.colorScheme.tertiaryContainer, context.theme.colorScheme.tertiaryContainer];
-    List<Color> bubbleColors = [context.theme.colorScheme.properSurface, context.theme.colorScheme.properSurface];
+    final Color defaultReceived = (iOS && ss.settings.monetTheming.value == Monet.none)
+        ? (context.theme.extensions[BubbleColors] as BubbleColors?)?.receivedBubbleColor ?? context.theme.colorScheme.properSurface
+        : context.theme.colorScheme.properSurface;
+    List<Color> bubbleColors = [defaultReceived, defaultReceived];
     if (ss.settings.colorfulBubbles.value && !message.isFromMe!) {
       if (message.handle?.color == null) {
         bubbleColors = toColorGradient(message.handle?.address);
@@ -122,7 +125,12 @@ class _TextBubbleState extends CustomState<TextBubble, void, MessageWidgetContro
             right: message.isFromMe! && (!message.isBigEmoji) ? 10 : 0
           )),
         color: message.isFromMe! && !message.isBigEmoji && message.dateScheduled == null
-            ? (selected ? context.theme.colorScheme.tertiaryContainer : context.theme.colorScheme.primary)
+            ? (selected
+                ? context.theme.colorScheme.tertiaryContainer
+                : context.theme.colorScheme.bubble(
+                    context,
+                    controller.cvController?.chat.isIMessage ?? message.chat.target?.isIMessage ?? true,
+                  ))
             : null,
         decoration: message.isFromMe! || message.isBigEmoji ? null : BoxDecoration(
           gradient: LinearGradient(
