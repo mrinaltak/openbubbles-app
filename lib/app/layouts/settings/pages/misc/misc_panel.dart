@@ -394,12 +394,7 @@ class _MiscPanelState extends OptimizedState<MiscPanel> {
                           onChanged: (bool val) {
                             ss.settings.allowUpsideDownRotation.value = val;
                             saveSettings();
-                            SystemChrome.setPreferredOrientations([
-                              DeviceOrientation.landscapeRight,
-                              DeviceOrientation.landscapeLeft,
-                              DeviceOrientation.portraitUp,
-                              if (ss.settings.allowUpsideDownRotation.value) DeviceOrientation.portraitDown,
-                            ]);
+                            ss.applyPreferredOrientations();
                           },
                           initialVal: ss.settings.allowUpsideDownRotation.value,
                           title: "Allow Upside-Down Rotation",
