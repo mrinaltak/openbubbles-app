@@ -285,6 +285,7 @@ class _TextFieldSuffixState extends OptimizedState<TextFieldSuffix> {
               secondChild: SendButton(
                 sendMessage: widget.sendMessage,
                 previousFocusNode: widget.controller?.lastFocusedNode,
+                isIMessage: widget.controller?.chat.isIMessage,
                 onLongPress: isChatCreator ? () {} : () {
                   if (widget.controller!.scheduledDate.value != null || !widget.controller!.chat.isIMessage) return;
                   sendEffectAction(
