@@ -127,7 +127,7 @@ class CupertinoConversationListState
 
                           int rowCount = context.mediaQuery.orientation ==
                                       Orientation.portrait ||
-                                  kIsDesktop
+                                  kIsDesktop || ns.isTabletMode(context)
                               ? ss.settings.pinRowsPortrait.value
                               : ss.settings.pinRowsLandscape.value;
                           int colCount = kIsDesktop
