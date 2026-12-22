@@ -92,11 +92,13 @@
 
         <activity
             android:name=".services.facetime.FaceTimeActivity"
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|density|layoutDirection|uiMode"
             android:exported="false"
             android:supportsPictureInPicture="true"
             android:taskAffinity=".FaceTime"
             android:theme="@style/Theme.Call"
+            android:resizeableActivity="true"
+            android:screenOrientation="fullUser"
             android:showOnLockScreen="true"/>
 
         <activity android:name=".services.rustpush.AuthCodeActivity"
@@ -312,6 +314,7 @@
             android:hardwareAccelerated="true"
             android:launchMode="singleTask"
             android:resizeableActivity="true"
+            android:screenOrientation="fullUser"
             android:theme="@style/LaunchTheme"
             android:windowSoftInputMode="adjustResize">
             <intent-filter android:autoVerify="true">
