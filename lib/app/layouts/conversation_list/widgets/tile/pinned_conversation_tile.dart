@@ -194,7 +194,11 @@ class _UnreadIconState extends CustomState<UnreadIcon, void, ConversationTileCon
           height: widget.width * 0.2,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: context.theme.colorScheme.primary,
+            color: context.theme.colorScheme.bubble(context, true),
+            border: Border.all(
+              color: context.theme.colorScheme.background,
+              width: 1.5,
+            ),
           ),
           margin: const EdgeInsets.only(right: 3),
         ),
@@ -238,12 +242,16 @@ class _MuteIconState extends CustomState<MuteIcon, void, ConversationTileControl
                 height: widget.width * 0.2,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: unread ? context.theme.colorScheme.primaryContainer : context.theme.colorScheme.tertiaryContainer,
+                  color: unread ? context.theme.colorScheme.bubble(context, true) : context.theme.colorScheme.tertiaryContainer,
+                  border: Border.all(
+                    color: context.theme.colorScheme.background,
+                    width: 1.5,
+                  ),
                 ),
                 child: Icon(
                   CupertinoIcons.bell_slash_fill,
                   size: widget.width * 0.14,
-                  color: unread ? context.theme.colorScheme.onPrimaryContainer : context.theme.colorScheme.onTertiaryContainer,
+                  color: unread ? context.theme.colorScheme.onBubble(context, true) : context.theme.colorScheme.onTertiaryContainer,
                 ),
               ),
             )
