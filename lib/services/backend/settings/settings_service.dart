@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+import 'dart:ui' show DisplayFeatureType;
 
 import 'package:bluebubbles/app/layouts/settings/pages/advanced/private_api_panel.dart';
 import 'package:bluebubbles/app/layouts/settings/settings_page.dart';
@@ -38,6 +39,33 @@ class SettingsService extends GetxService {
 
   bool get canAuthenticate => _canAuthenticate && (Platform.isWindows || (fs.androidInfo?.version.sdkInt ?? 0) > 28);
 
+  bool _isLargeScreenOrFoldable() {
+    if (kIsWeb || kIsDesktop) return false;
+    final views = WidgetsBinding.instance.platformDispatcher.views;
+    if (views.isEmpty) return false;
+    final view = views.first;
+    if (view.devicePixelRatio <= 0) return false;
+    final logicalSize = view.physicalSize / view.devicePixelRatio;
+    if (logicalSize.shortestSide >= 600) return true;
+    return view.displayFeatures.any(
+      (f) => f.type == DisplayFeatureType.fold || f.type == DisplayFeatureType.hinge,
+    );
+  }
+
+  /// Applies screen orientation rules while keeping foldables and tablets free to rotate in all directions.
+  /// Passing an empty list clears Flutter's orientation override and defers to Android's fullUser setting.
+  void applyPreferredOrientations() {
+    if (settings.allowUpsideDownRotation.value || _isLargeScreenOrFoldable()) {
+      SystemChrome.setPreferredOrientations([]);
+    } else {
+      SystemChrome.setPreferredOrientations([
+        DeviceOrientation.landscapeRight,
+        DeviceOrientation.landscapeLeft,
+        DeviceOrientation.portraitUp,
+      ]);
+    }
+  }
+
   Future<void> init({bool headless = false}) async {
     prefs = await SharedPreferences.getInstance();
     settings = Settings.getSettings();
@@ -54,12 +82,7 @@ class SettingsService extends GetxService {
       if (settings.immersiveMode.value) {
         SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
       }
-      SystemChrome.setPreferredOrientations([
-        DeviceOrientation.landscapeRight,
-        DeviceOrientation.landscapeLeft,
-        DeviceOrientation.portraitUp,
-        if (settings.allowUpsideDownRotation.value) DeviceOrientation.portraitDown,
-      ]);
+        applyPreferredOrientations();
     }
     // launch at startup
     if (kIsDesktop) {
