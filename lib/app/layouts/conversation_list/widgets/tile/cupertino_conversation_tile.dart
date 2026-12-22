@@ -70,7 +70,7 @@ class _CupertinoConversationTileState extends CustomState<CupertinoConversationT
                   child: ChatTitle(
                     parentController: controller,
                     style: context.theme.textTheme.bodyLarge!.copyWith(
-                        fontWeight: controller.shouldHighlight.value ? FontWeight.w600 : FontWeight.w500,
+                        fontWeight: FontWeight.w600,
                         color: controller.shouldHighlight.value ? context.theme.colorScheme.onBubble(context, controller.chat.isIMessage) : null),
                   ),
                 ),
@@ -288,7 +288,7 @@ class _CupertinoTrailingState extends CustomState<CupertinoTrailing, void, Conve
                 CupertinoIcons.forward,
                 color: controller.shouldHighlight.value
                     ? context.theme.colorScheme.onBubble(context, controller.chat.isIMessage)
-                    : context.theme.colorScheme.outline,
+                    : context.theme.colorScheme.outline.withOpacity(0.55),
                 size: 15,
               ),
               if (controller.chat.muteType == "mute")
@@ -334,13 +334,13 @@ class _UnreadIconState extends CustomState<UnreadIcon, void, ConversationTileCon
       child: Obx(() => GlobalChatService.unreadState(controller.chat.guid).value
           ? Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(35),
-                color: context.theme.colorScheme.primary,
+                shape: BoxShape.circle,
+                color: context.theme.colorScheme.bubble(context, true),
               ),
-              width: 10,
-              height: 10,
+              width: 11,
+              height: 11,
             )
-          : const SizedBox(width: 10),
+          : const SizedBox(width: 11),
       )
     );
   }
