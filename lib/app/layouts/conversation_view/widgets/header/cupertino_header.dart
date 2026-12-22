@@ -75,9 +75,9 @@ class CupertinoHeader extends StatelessWidget implements PreferredSizeWidget {
                 children: [
               Expanded(child: Container(
                 decoration: BoxDecoration(
-                  color: context.theme.colorScheme.properSurface.withOpacity(0.7),
+                  color: context.theme.colorScheme.properSurface.withOpacity(0.75),
                   border: Border(
-                    bottom: BorderSide(color: context.theme.colorScheme.properSurface.darkenAmount(0.25), width: 0.5),
+                    bottom: BorderSide(color: context.theme.colorScheme.outline.withOpacity(0.28), width: 0.5),
                   ),
                 ),
                 child: Material(
