@@ -340,11 +340,11 @@ class CupertinoConversationListState
                                     Obx(() => !ss.settings.hideDividers.value
                                         ? Padding(
                                             padding:
-                                                const EdgeInsets.only(left: 20),
+                                                const EdgeInsets.only(left: 78),
                                             child: Divider(
                                               color: context
                                                   .theme.colorScheme.outline
-                                                  .withOpacity(0.5),
+                                                  .withOpacity(0.28),
                                               thickness: 0.5,
                                               height: 0.5,
                                             ),
