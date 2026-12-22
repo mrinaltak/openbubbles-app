@@ -75,7 +75,10 @@ class TailClipper extends CustomClipper<Path>{
 
   @override
   bool shouldReclip(covariant TailClipper oldClipper) {
-    return showTail != oldClipper.showTail;
+    return isFromMe != oldClipper.isFromMe ||
+        showTail != oldClipper.showTail ||
+        connectUpper != oldClipper.connectUpper ||
+        connectLower != oldClipper.connectLower;
   }
 }
 
@@ -133,6 +136,9 @@ class TailPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant TailPainter oldDelegate) {
-    return showTail != oldDelegate.showTail;
+    return isFromMe != oldDelegate.isFromMe ||
+        showTail != oldDelegate.showTail ||
+        color != oldDelegate.color ||
+        width != oldDelegate.width;
   }
 }
