@@ -159,23 +159,34 @@ class CupertinoMiniHeader extends StatelessWidget {
         fullOpacityOffset: topMargin + 15,
         child: ClipRect(
           child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+            filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
             child: Obx(() {
               ns.listener.value;
               return Container(
                 width: ns.width(context),
                 height: (topMargin - 20).clamp(kIsDesktop ? 65 : 40, double.infinity),
-                color: context.theme.colorScheme.properSurface.withOpacity(0.5),
+                decoration: BoxDecoration(
+                  color: context.theme.colorScheme.properSurface.withOpacity(0.75),
+                  border: Border(
+                    bottom: BorderSide(
+                      color: context.theme.colorScheme.outline.withOpacity(0.25),
+                      width: 0.5,
+                    ),
+                  ),
+                ),
                 alignment: Alignment.bottomCenter,
                 child: Padding(
-                  padding: EdgeInsets.only(bottom: kIsDesktop ? 10 : 5),
+                  padding: EdgeInsets.only(bottom: kIsDesktop ? 10 : 6),
                   child: Text(
                     controller.showArchivedChats
                         ? "Archive"
                         : controller.showUnknownSenders
                         ? "Unknown Senders"
                         : "Messages",
-                    style: context.textTheme.titleMedium!.copyWith(color: context.theme.colorScheme.properOnSurface),
+                    style: context.textTheme.titleMedium!.copyWith(
+                      color: context.theme.colorScheme.properOnSurface,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               );
